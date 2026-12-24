@@ -1,7 +1,16 @@
 from flask import Flask
+
 from flask_mysqldb import MySQL
 
 app = Flask(__name__)
+
+# Required
+app.config["MYSQL_USER"] = "user"
+app.config["MYSQL_PASSWORD"] = "password"
+app.config["MYSQL_DB"] = "database"
+# Extra configs, optional:
+app.config["MYSQL_CURSORCLASS"] = "DictCursor"
+
 mysql = MySQL(app)
 
 
